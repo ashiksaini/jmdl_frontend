@@ -1,0 +1,109 @@
+# -----------------------------
+# Flutter & Dart
+# -----------------------------
+**/.dart_tool/
+**/.packages
+**/.buildlog/
+**/.flutter-plugins
+**/.flutter-plugins-dependencies
+**/build/
+packages/**/pubspec.lock   # Ignore in packages, commit in apps
+
+# Generated code
+**/*.g.dart
+**/*.freezed.dart
+**/GeneratedPluginRegistrant.java
+
+# -----------------------------
+# FVM
+# -----------------------------
+**/.fvm/
+!**/.fvm/fvm_config.json
+
+# -----------------------------
+# Env files
+# -----------------------------
+**/*.env
+!**/*.env.example
+**/*.env.*
+
+# -----------------------------
+# IDE / Editors
+# -----------------------------
+**/.idea/
+**/.vscode/
+**/*.iml
+
+# -----------------------------
+# OS Junk
+# -----------------------------
+**/.DS_Store
+**/Thumbs.db
+
+# -----------------------------
+# Android
+# -----------------------------
+**/.gradle/
+**/captures/
+**/local.properties
+**/.cxx/
+**/key.properties
+**/*.keystore
+**/*.jks
+
+# -----------------------------
+# iOS / macOS
+# -----------------------------
+**/dgph
+**/*.mode1v3
+**/*.mode2v3
+**/*.moved-aside
+**/*.pbxuser
+**/*.perspectivev3
+**/*sync/
+**/.sconsign.dblite
+**/.tags*
+**/.vagrant/
+**/DerivedData/
+**/Icon?
+**/Pods/
+**/.symlinks/
+**/profile
+**/xcuserdata
+**/.generated/
+**/Flutter/App.framework
+**/Flutter/Flutter.framework
+**/Flutter/Flutter.podspec
+**/Flutter/Generated.xcconfig
+**/Flutter/ephemeral/
+**/Flutter/app.flx
+**/Flutter/app.zip
+**/Flutter/flutter_assets/
+**/Flutter/flutter_export_environment.sh
+**/ServiceDefinitions.json
+**/Runner/GeneratedPluginRegistrant.*
+
+# Exceptions (keep Xcode defaults)
+!**/default.mode1v3
+!**/default.mode2v3
+!**/default.pbxuser
+!**/default.perspectivev3
+
+# -----------------------------
+# Misc
+# -----------------------------
+**/*.class
+**/*.log
+**/*.pyc
+**/*.swp
+**/.atom/
+**/.build/
+**/.history
+**/.svn/
+**/.swiftpm/
+**/migrate_working_dir/
+
+# -----------------------------
+# Flutter metadata
+# -----------------------------
+**/.metadata

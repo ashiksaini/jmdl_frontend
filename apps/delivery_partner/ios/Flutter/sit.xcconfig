@@ -1,0 +1,4 @@
+#include "Generated.xcconfig"
+
+FLUTTER_TARGET=lib/config/main_sit.dart
+APP_ENV=sit

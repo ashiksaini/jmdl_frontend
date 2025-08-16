@@ -1,0 +1,32 @@
+name: admin
+description: "A new Flutter project."
+publish_to: 'none'
+
+version: 1.0.0+1
+
+resolution: workspace
+
+environment:
+  sdk: ^3.9.0
+
+dependencies:
+  flutter:
+    sdk: flutter
+  cupertino_icons: any
+
+  jmdl_shared_assets:
+    path: ../../packages/shared_assets
+
+  jmdl_networking:
+    path: ../../packages/networking
+
+  jmdl_theme:
+    path: ../../packages/theme
+
+dev_dependencies:
+  flutter_test:
+    sdk: flutter
+  flutter_lints: any
+
+flutter:
+  uses-material-design: true

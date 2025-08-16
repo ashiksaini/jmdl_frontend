@@ -1,0 +1,144 @@
+name: jmdl_frontend
+description: ""
+
+version: 1.0.0+1
+
+workspace:
+  - packages/core
+  - packages/env_config
+  - packages/features/auth
+  - packages/features/notifications
+  - packages/features/profile
+  - packages/networking
+  - packages/shared_assets
+  - packages/theme
+  - apps/admin
+  - apps/customer
+  - apps/delivery_partner
+
+environment: 
+  sdk: '^3.9.0'
+
+dependencies: 
+  very_good_analysis: ^9.0.0
+
+dev_dependencies:
+  melos: ^7.0.0
+
+melos:
+  scripts:
+    # ------------------ App Run Scripts ------------------
+    delivery_partner_dev:
+      name: Running Delivery Partner App in Dev Mode.
+      steps:
+        - ./tools/set_env.sh delivery_partner dev
+        - cd apps/delivery_partner
+        - fvm flutter run --flavor dev -t lib/config/main_dev.dart
+
+    delivery_partner_sit:
+      name: Running Delivery Partner App in Sit Mode.
+      steps:
+        - ./tools/set_env.sh delivery_partner sit
+        - cd apps/delivery_partner
+        - fvm flutter run --flavor sit -t lib/config/main_sit.dart
+
+    delivery_partner_prod:
+      name: Running Delivery Partner App in Prod Mode.
+      steps:
+        - ./tools/set_env.sh delivery_partner prod
+        - cd apps/delivery_partner
+        - fvm flutter run --flavor prod -t lib/config/main_prod.dart
+
+    customer_dev:
+      name: customer_dev
+      run: fvm flutter run --flavor dev -t apps/customer/lib/main_dev.dart
+      description: "Run Customer app in dev flavor"
+
+    customer_sit:
+      name: customer_sit
+      run: fvm flutter run --flavor sit -t apps/customer/lib/main_sit.dart
+      description: "Run Customer app in sit flavor"
+
+    customer_prod:
+      name: customer_prod
+      run: fvm flutter run --flavor prod -t apps/customer/lib/main_prod.dart
+      description: "Run Customer app in prod flavor"
+
+    admin_dev:
+      name: admin_dev
+      run: fvm flutter run --flavor dev -t apps/admin/lib/main_dev.dart
+      description: "Run Admin app in dev flavor"
+
+    admin_sit:
+      name: admin_sit
+      run: fvm flutter run --flavor sit -t apps/admin/lib/main_sit.dart
+      description: "Run Admin app in sit flavor"
+
+    admin_prod:
+      name: admin_prod
+      run: fvm flutter run --flavor prod -t apps/admin/lib/main_prod.dart
+      description: "Run Admin app in prod flavor"
+
+    # ------------------ Common Workspace Scripts ------------------
+    bootstrap:
+      description: "Run FVM Flutter pub get for all packages"
+      run: fvm flutter pub get
+      exec:
+        concurrency: 1
+
+    analyze:
+      description: "Run static analysis for all packages"
+      exec: fvm flutter analyze .
+
+    format:
+      description: "Check if Dart files are formatted"
+      exec: fvm dart format . --set-exit-if-changed
+
+    test:
+      description: "Run all tests"
+      run: melos exec --dir-exists=test -- fvm flutter test --no-pub
+
+    pub_get:
+      run: melos exec -- fvm flutter pub get
+      description: "Run pub get in all packages"
+
+    clean:
+      run: melos exec -- fvm flutter clean && melos exec -- rm -rf .dart_tool build
+      description: "Clean build and cache directories for all packages"
+
+    build_runner:
+      description: "Generate code for all packages that depend on build_runner"
+      run: fvm flutter pub run build_runner build --delete-conflicting-outputs
+      exec:
+        concurrency: 1
+
+    build_runner_watch:
+      description: "Watch mode for code generation"
+      run: melos exec --depends-on=build_runner -- fvm flutter pub run build_runner watch --delete-conflicting-outputs
+      
+    check_generated:
+      run: |
+        echo "🔍 Checking if generated files are up-to-date..."
+        if melos list --depends-on=build_runner --no-private | grep .; then
+          BEFORE=$(git status --porcelain)
+          melos run build_runner
+          AFTER=$(git status --porcelain)
+          if [ "$BEFORE" != "$AFTER" ]; then
+            echo "❌ Generated files are outdated. Run 'melos run build_runner' locally and commit the changes."
+            git status
+            exit 1
+          else
+            echo "✅ Generated files are already up-to-date."
+          fi
+        else
+          echo "ℹ️ No packages depend on build_runner. Skipping generation check."
+        fi
+      description: "Checks if generated files need regeneration, skips if not"
+
+    ci:
+      run: |
+        melos run format
+        melos run analyze
+        melos run check_generated
+        melos run test
+      description: "Run all CI checks"
