@@ -4,7 +4,6 @@ import 'package:jmdl_theme/colors_schemes/light_color_scheme.dart';
 import 'package:jmdl_theme/typography.dart';
 
 class MaterialTheme {
-
   const MaterialTheme({required this.textTheme, required this.colorScheme});
 
   /// Generic dark theme
@@ -12,14 +11,13 @@ class MaterialTheme {
     String bodyFont = 'Roboto',
     String displayFont = 'Poppins',
   }) {
-    
     final TextTheme textTheme = createTextTheme(
       bodyFont: bodyFont,
       displayFont: displayFont,
     );
 
     final ColorScheme colorScheme = DarkColorScheme.darkScheme();
-    
+
     return MaterialTheme(
       textTheme: textTheme,
       colorScheme: colorScheme,
@@ -31,14 +29,13 @@ class MaterialTheme {
     String bodyFont = 'Roboto',
     String displayFont = 'Poppins',
   }) {
-
     final TextTheme textTheme = createTextTheme(
       bodyFont: bodyFont,
       displayFont: displayFont,
     );
 
     final ColorScheme colorScheme = LightColorSchemes.lightScheme();
-    
+
     return MaterialTheme(
       textTheme: textTheme,
       colorScheme: colorScheme,

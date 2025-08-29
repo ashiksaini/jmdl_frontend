@@ -13,6 +13,8 @@ dependencies:
   flutter:
     sdk: flutter
   cupertino_icons: any
+  easy_localization: any
+  flutter_bloc: any
 
   jmdl_shared_assets:
     path: ../../packages/shared_assets
@@ -23,6 +25,12 @@ dependencies:
   jmdl_theme:
     path: ../../packages/theme
 
+  jmdl_env_config:
+    path: ../../packages/env_config
+
+  jmdl_core:
+    path: ../../packages/core
+
 dev_dependencies:
   flutter_test:
     sdk: flutter
@@ -30,3 +38,6 @@ dev_dependencies:
 
 flutter:
   uses-material-design: true
+
+  assets:
+    - assets/translations/

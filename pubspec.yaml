@@ -31,53 +31,65 @@ melos:
     delivery_partner_dev:
       name: Running Delivery Partner App in Dev Mode.
       steps:
-        - ./tools/set_env.sh delivery_partner dev
+        - ./scripts/set_env.sh delivery_partner dev
         - cd apps/delivery_partner
         - fvm flutter run --flavor dev -t lib/config/main_dev.dart
 
     delivery_partner_sit:
       name: Running Delivery Partner App in Sit Mode.
       steps:
-        - ./tools/set_env.sh delivery_partner sit
+        - ./scripts/set_env.sh delivery_partner sit
         - cd apps/delivery_partner
         - fvm flutter run --flavor sit -t lib/config/main_sit.dart
 
     delivery_partner_prod:
       name: Running Delivery Partner App in Prod Mode.
       steps:
-        - ./tools/set_env.sh delivery_partner prod
+        - ./scripts/set_env.sh delivery_partner prod
         - cd apps/delivery_partner
         - fvm flutter run --flavor prod -t lib/config/main_prod.dart
 
     customer_dev:
-      name: customer_dev
-      run: fvm flutter run --flavor dev -t apps/customer/lib/main_dev.dart
-      description: "Run Customer app in dev flavor"
+      name: Running Customer App in Dev Mode.
+      steps:
+        - ./scripts/set_env.sh customer dev
+        - cd apps/customer
+        - fvm flutter run --flavor dev -t lib/config/main_dev.dart
 
     customer_sit:
-      name: customer_sit
-      run: fvm flutter run --flavor sit -t apps/customer/lib/main_sit.dart
-      description: "Run Customer app in sit flavor"
+      name: Running Customer App in Sit Mode.
+      steps:
+        - ./scripts/set_env.sh customer sit
+        - cd apps/customer
+        - fvm flutter run --flavor sit -t lib/config/main_sit.dart
 
     customer_prod:
-      name: customer_prod
-      run: fvm flutter run --flavor prod -t apps/customer/lib/main_prod.dart
-      description: "Run Customer app in prod flavor"
+      name: Running Customer App in Prod Mode.
+      steps:
+        - ./scripts/set_env.sh customer prod
+        - cd apps/customer
+        - fvm flutter run --flavor prod -t lib/config/main_prod.dart
 
     admin_dev:
-      name: admin_dev
-      run: fvm flutter run --flavor dev -t apps/admin/lib/main_dev.dart
-      description: "Run Admin app in dev flavor"
+      name: Running Admin App in Dev Mode.
+      steps:
+        - ./scripts/set_env.sh admin dev
+        - cd apps/admin
+        - fvm flutter run --flavor dev -t lib/config/main_dev.dart
 
     admin_sit:
-      name: admin_sit
-      run: fvm flutter run --flavor sit -t apps/admin/lib/main_sit.dart
-      description: "Run Admin app in sit flavor"
+      name: Running Admin App in Sit Mode.
+      steps:
+        - ./scripts/set_env.sh admin sit
+        - cd apps/admin
+        - fvm flutter run --flavor sit -t lib/config/main_sit.dart
 
     admin_prod:
-      name: admin_prod
-      run: fvm flutter run --flavor prod -t apps/admin/lib/main_prod.dart
-      description: "Run Admin app in prod flavor"
+      name: Running Admin App in Prod Mode.
+      steps:
+        - ./scripts/set_env.sh admin prod
+        - cd apps/admin
+        - fvm flutter run --flavor prod -t lib/config/main_prod.dart
 
     # ------------------ Common Workspace Scripts ------------------
     bootstrap:

@@ -1,0 +1,19 @@
+{
+    "app": {
+      "title": "My App",
+      "welcome": "Welcome",
+      "logout": "Logout",
+      "login": "Login",
+      "language": "Language",
+      "theme": "Theme"
+    },
+    "home": {
+      "greeting": "Hello, {name}!",
+      "description": "This is your dashboard."
+    },
+    "errors": {
+      "network": "No internet connection",
+      "server": "Something went wrong, please try again"
+    }
+}
+  

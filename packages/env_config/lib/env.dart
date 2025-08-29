@@ -8,5 +8,5 @@ abstract class Env {
   static String baseUrl = _Env.baseUrl;
 
   @EnviedField(varName: 'API_KEY', defaultValue: '')
-  static String apiKey = _Env.apiKey;  
+  static String apiKey = _Env.apiKey;
 }

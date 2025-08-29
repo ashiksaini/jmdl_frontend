@@ -24,6 +24,22 @@ class $AssetsIllustrationsGen {
   List<SvgGenImage> get values => [test];
 }
 
+class $AssetsTranslationsGen {
+  const $AssetsTranslationsGen();
+
+  /// File path: assets/translations/en.json
+  String get en => 'packages/jmdl_shared_assets/assets/translations/en.json';
+
+  /// File path: assets/translations/hi.json
+  String get hi => 'packages/jmdl_shared_assets/assets/translations/hi.json';
+
+  /// File path: assets/translations/ta.json
+  String get ta => 'packages/jmdl_shared_assets/assets/translations/ta.json';
+
+  /// List of all assets
+  List<String> get values => [en, hi, ta];
+}
+
 class Assets {
   const Assets._();
 
@@ -31,6 +47,7 @@ class Assets {
 
   static const $AssetsIllustrationsGen illustrations =
       $AssetsIllustrationsGen();
+  static const $AssetsTranslationsGen translations = $AssetsTranslationsGen();
 }
 
 class SvgGenImage {
